@@ -1,0 +1,21 @@
+{
+  "sourceEvidence": 86,
+  "organizedEvidence": 86,
+  "exactDuplicateEvidence": 0,
+  "submissionFiles": 93,
+  "submissionBytes": 5024161,
+  "pktSourceHash": "58e52d79a1289ec4e278847438e3661663a3c61936a992d1f38c23d0e3ed46a9",
+  "pktArchiveHash": "a3cf41b678f3b67301f687ad7f5809cdf9edc2b7ab1b04929ee4ca7cbffdb985",
+  "categories": {
+    "Topology": 3,
+    "Routing": 10,
+    "DHCP_Static": 11,
+    "Connectivity": 23,
+    "Failover": 11,
+    "DNS_Web": 6,
+    "Email": 4,
+    "Printers": 4,
+    "Security": 8,
+    "Troubleshooting": 6
+  }
+}

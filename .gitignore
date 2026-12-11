@@ -1,0 +1,5 @@
+# Keep temporary files out of the project history.
+/*.zip
+*.tmp
+Thumbs.db
+.DS_Store

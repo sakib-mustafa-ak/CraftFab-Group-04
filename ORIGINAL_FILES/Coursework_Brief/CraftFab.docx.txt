@@ -1,0 +1,218 @@
+﻿Computer Networks Lab
+Course Code: CSE 312
+Final Project Topic
+Shared 3D Printing Workshop Network for “CraftFab”
+
+
+1. Project Title
+Shared 3D Printing Workshop Network for “CraftFab”
+2. Project Overview
+CraftFab operates a multi-site network for this project scenario. Community workshops allocate jobs to locations with compatible printers and free capacity.
+Your task is to design and implement a secure and reliable network that connects all CraftFab locations.
+The network must include backup routes so operations can continue when a primary route fails. Use both static and dynamic routing so data can reach every location.
+3. Learning Outcomes
+After completing this project, students will be able to:
+* Design a multi-site network using Cisco Packet Tracer.
+* Apply VLSM to create efficient IP address plans.
+* Configure static IP addressing and DHCP services.
+* Configure DNS, web, and email services.
+* Configure static routing, dynamic routing, and floating static routes.
+* Test network connectivity and troubleshoot common configuration problems.
+* Prepare professional network documentation and a project report.
+4. CraftFab Locations
+Location
+	Role
+	Number of Devices
+	Berlin
+	Network headquarters
+	8,890
+	Hamburg
+	Production operations
+	5,720
+	Leipzig
+	Printer queue center
+	3,850
+	Dresden
+	Materials testing
+	2,740
+	Bremen
+	Prototyping studio
+	1,950
+	Hanover
+	Training workshop
+	2,150
+	Potsdam
+	Maker space
+	810
+	Magdeburg
+	Parts depot
+	1,130
+	
+
+Note: Students do not need to create every device. Two end devices per location are enough to represent the complete branch network.
+5. Distance Table
+The table shows fictional link-planning distances in kilometers between CraftFab locations. The number in brackets beside each location is its required device count.
+Location
+	Berlin
+(8,890)
+	Hamburg
+(5,720)
+	Leipzig
+(3,850)
+	Dresden
+(2,740)
+	Bremen
+(1,950)
+	Hanover
+(2,150)
+	Potsdam
+(810)
+	Magdeburg
+(1,130)
+	Berlin
+(8,890)
+	0
+	18
+	35
+	42
+	61
+	54
+	47
+	69
+	Hamburg
+(5,720)
+	18
+	0
+	23
+	29
+	49
+	41
+	37
+	56
+	Leipzig
+(3,850)
+	35
+	23
+	0
+	17
+	31
+	26
+	44
+	40
+	Dresden
+(2,740)
+	42
+	29
+	17
+	0
+	22
+	19
+	32
+	34
+	Bremen
+(1,950)
+	61
+	49
+	31
+	22
+	0
+	16
+	28
+	24
+	Hanover
+(2,150)
+	54
+	41
+	26
+	19
+	16
+	0
+	21
+	27
+	Potsdam
+(810)
+	47
+	37
+	44
+	32
+	28
+	21
+	0
+	15
+	Magdeburg
+(1,130)
+	69
+	56
+	40
+	34
+	24
+	27
+	15
+	0
+	
+
+Use the distance table to create the shortest possible network connections. After the network is complete, every location must be able to communicate with every other location.
+6. Network Design Requirements
+* Choose an appropriate network address and create subnets using VLSM.
+* Assign IP addresses to all locations with minimum IP address waste.
+* Use static IP addressing for Berlin and Hamburg because they are the main coordination sites.
+* Use DHCP at the following locations: Leipzig, Dresden, Bremen, Hanover, Potsdam, Magdeburg.
+* Provide at least two end devices at each location, such as PCs, laptops, tablets, or smartphones.
+* Establish connections among all locations using the shortest possible routes.
+* Ensure that every location can communicate with every other location.
+7. Server and Service Requirements
+* Berlin must have a web server for the CraftFab Workshop Portal: www.craftfab.lab.
+* When a user opens www.craftfab.lab, the webpage must display: “CraftFab Workshop Portal is Active.”
+* Berlin must have a DNS server so that users can access the website using a URL instead of an IP address.
+* Berlin and Hamburg must be able to send and receive email through an email server.
+* Berlin and Hamburg must have printers for coordination and reporting.
+* Leipzig must have a web server for the 3D Print Job Queue.
+8. Additional Feature: 3D Print Job Queue
+Host the 3D Print Job Queue at Leipzig.
+* The server must be accessible using the URL: www.craftfab-status.lab.
+* The webpage must display: “3D Print Job Queue is Active.”
+* The webpage represents the information service used by the printer queue center in this scenario.
+* Students may create a simple web page in Cisco Packet Tracer for this feature.
+9. Routing Requirements
+* Use static routing for at least one part of the network.
+* Use dynamic routing for at least one part of the network.
+* Configure at least one floating static route as a backup route.
+* Do not use a default route for communication between CraftFab location networks.
+* You have to remember the default route cannot be used while exchanging packets. Data will be delivered using static or dynamic routes only.
+* Verify the routing tables after completing the configuration.
+10. Testing Requirements
+After completing the network, students must test and provide evidence for the following:
+1. Ping from Berlin to Hamburg.
+2. Ping from Berlin to Leipzig.
+3. Ping from Leipzig to Bremen.
+4. Ping from Dresden to Hanover.
+5. Ping from every location to every other location.
+6. Open www.craftfab.lab from a PC located in another location.
+7. Open www.craftfab-status.lab from a PC located in another location.
+8. Send an email from Berlin to Hamburg and receive a reply.
+9. Show that DHCP is working correctly at the following locations: Leipzig, Dresden, Bremen, Hanover, Potsdam, Magdeburg.
+10. Show that the floating static route works as a backup route when the main route fails.
+11. Deliverables
+Each group must submit the following items:
+* A labeled network topology diagram created in Cisco Packet Tracer.
+* A VLSM tree showing complete subnet calculations.
+* An IP address table for all networks, routers, servers, and end devices.
+* Configuration commands for all routers.
+* Screenshots or proof of successful ping tests between all locations.
+* Screenshots showing the web pages, DNS service, DHCP service, and email communication.
+* A project report explaining the network design, IP addressing plan, routing choices, and floating static route.
+* A short video demonstrating that all required functions work properly.
+12. Submission Guidelines
+* Use Cisco Packet Tracer for the complete project.
+* Keep the network design simple, clear, and complete.
+* Label every router, switch, PC, server, and network connection.
+* Save the Packet Tracer file using a clear name, such as CraftFab_Global_Network_Project.pkt.
+* Take screenshots after every major configuration step.
+* Do not copy another group’s topology or configuration.
+* Write the project report in your own words.
+* Submit the Packet Tracer file, report, screenshots, and video according to the deadline given by the course teacher.
+13. Important Notes
+* The project should demonstrate both theoretical knowledge and practical Packet Tracer skills.
+* Students should focus on correct IP addressing, routing, and service configuration.
+* A simple but fully working network is better than a complex network with errors.
+* Every group member should understand the complete network design and be able to explain it during evaluation.

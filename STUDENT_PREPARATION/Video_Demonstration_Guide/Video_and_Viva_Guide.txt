@@ -1,0 +1,36 @@
+CRAFTFAB - DEMONSTRATION AND VIVA GUIDE
+
+Suggested short video (5–7 minutes; duration is not specified by brief):
+0:00–0:40: Introduce team, project, eight locations, 38 devices and 179 km redundant ring. Explain that distances are fictional and two PCs represent each LAN.
+0:40–1:20: Show the VLSM tree and static IP (Berlin/Hamburg), DHCP client and binding examples. Explain 2^h − 2 and /30 WANs.
+1:20–2:15: On Berlin show ip route and show ip ospf neighbor. Explain OSPF cost, AD 1 and 5, and no gateway of last resort. Show mandatory branch pings or results.
+2:15–3:10: Show DNS A records; open www.craftfab.lab from Hamburg and www.craftfab-status.lab from Berlin.
+3:10–3:45: Show both email inboxes, and printer pings.
+3:45–5:10: From Berlin PC ping and tracert 10.0.64.100. In Berlin CLI shut G0/1, show ip route (AD 5), allow convergence, then ping and tracert again. Show that traffic takes the ring path. Restore no shutdown, wait for two FULL neighbors, confirm AD 1 and save.
+5:10–5:40: Summarize verification and limitations. End with restored topology.
+
+VIVA QUICK QUESTIONS
+Q Why VLSM? A Allocate subnet sizes matching host requirements instead of wasting equal-sized blocks.
+Q Why Berlin /18? A /19 gives 8190 usable addresses; /18 gives 16382, enough for 8890.
+Q Why /30 WANs? A Two usable IPs for two directly connected router interfaces.
+Q Why ring not MST? A MST is cheaper (129 km) but every edge is a bridge. The minimum resilient ring is 179 km.
+Q Why OSPF? A Dynamic link-state protocol that calculates least-cost routes and reconverges after topology changes.
+Q Why passive LAN interface? A Advertise the LAN without forming OSPF adjacencies with clients.
+Q What is the router ID? A Unique 32-bit OSPF identifier; not necessarily a reachable IP.
+Q What is AD? A Preference between routes from different sources to the same prefix; lower is preferred.
+Q Why AD 5? A Backup to a static route of AD 1; it must beat OSPF AD 110 to activate in this test.
+Q What happens when G0/1 fails? A The primary static route is withdrawn in the tested simulation, AD 5 activates via Potsdam and OSPF forwards around ring.
+Q Why not AD 120? A OSPF would normally win over that backup when the main link fails.
+Q Why no default route? A The brief requires explicit static or learned dynamic routes for branch traffic.
+Q What is DNS? A Converts names to addresses; Berlin DNS is 10.0.0.11.
+Q DHCP DORA? A Discover, Offer, Request, Acknowledge.
+Q Why exclude infrastructure IPs? A Prevent DHCP from leasing addresses used by gateways or static servers.
+Q What is ARP? A Resolves IPv4 addresses to local-link MAC addresses.
+Q What is ping? A ICMP echo test of reachability.
+Q What is traceroute? A Reveals the successive forwarding hops using TTL expiry.
+Q Why did TTL drop from 126 to 120? A Backup path traverses six more routers in the tested direction.
+Q SMTP vs POP3? A SMTP sends mail; POP3 retrieves it.
+Q Does ping prove printing? A No; it verifies network reachability only.
+Q Is the ring fully fault tolerant? A No; it tolerates any one WAN edge failure structurally, not every router, service or multiple-link failure.
+Q Are copper links actually 47 km? A No; distances are fictional planning weights represented in a simulation.
+Q Is the security production-ready? A No; basic local management controls only, with a shared lab password.
